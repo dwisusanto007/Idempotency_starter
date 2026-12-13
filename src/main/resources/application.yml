@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:idempotency;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: update   # dev only; use Flyway/Liquibase in production (see README)
+    open-in-view: false
+
+idempotency:
+  header-name: Idempotency-Key
+  ttl: 24h                 # how long a completed response is replayable
+  lock-timeout: 60s        # an IN_PROGRESS claim older than this is considered abandoned (crashed node)
+  methods: POST,PATCH
+  cleanup-interval: 10m    # purge of expired records
